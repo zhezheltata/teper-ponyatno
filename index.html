@@ -714,9 +714,13 @@
     .hero__lead { font-size: 16px; }
     .hero__stats { gap: 10px 16px; }
     .hero__stats b { font-size: 21px; }
-    .hero__visual { min-height: 330px; }
-    .visual-card--chem { width: 86%; }
-    .visual-card--hist { width: 84%; }
+    .hero__visual { min-height: 0; display: grid; gap: 14px; padding: 8px 0 4px; }
+    .hero__visual::before { inset: 4% -4% 2%; }
+    .visual-card { position: relative; inset: auto; width: 100%; transform: none; padding: 16px; }
+    .visual-card--chem, .visual-card--hist { width: 100%; top: auto; left: auto; right: auto; bottom: auto; }
+    .visual-note { position: relative; top: auto; right: auto; justify-self: end; transform: none; }
+    .visual-card--chem { width: 100%; }
+    .visual-card--hist { width: 100%; }
     .visual-card__big { font-size: 44px; }
     .visual-note { right: 0; top: 45%; font-size: 10.5px; }
     .subject-grid { grid-template-columns: 1fr; }
@@ -758,7 +762,7 @@
       <div class="nav-item nav-item--has-sub" data-dropdown>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="chem-submenu">Химия <span class="nav-chevron" aria-hidden="true">⌄</span></button>
         <div class="nav-sub" id="chem-submenu" role="menu">
-          <a role="menuitem" href="chemistry/"><b>Курс химии</b><small>30 параграфов · 181 задание</small></a>
+          <a role="menuitem" href="chemistry/"><b>Курс химии</b><small>30 тем · 241 задание</small></a>
           <a role="menuitem" href="mendeleev/"><b>Изучаем таблицу</b><small>118 элементов · тренировка</small></a>
         </div>
       </div>
@@ -778,8 +782,8 @@
       </div>
       <ul class="hero__stats" aria-label="Коротко о курсах">
         <li><b>2</b> предмета</li>
-        <li><b>30</b> параграфов химии</li>
-        <li><b>181</b> задание</li>
+        <li><b>30</b> тем химии</li>
+        <li><b>241</b> задание</li>
       </ul>
     </div>
 
@@ -816,8 +820,8 @@
       <a class="subject subject--chemistry" href="chemistry/">
         <div class="subject__top"><span class="subject__num">02</span><span class="subject__tag">Химия</span></div>
         <h3>Химия</h3>
-        <p class="subject__lead">От атомов до солей: 30 параграфов, 181 задание, разобранные примеры, поиск и навигатор по темам.</p>
-        <ul class="subject__points"><li>30 §</li><li>181 задание</li><li>поиск и шпаргалки</li></ul>
+        <p class="subject__lead">От атомов до солей: 30 тем, 241 задание, разобранные примеры, поиск и навигатор по темам.</p>
+        <ul class="subject__points"><li>30 тем</li><li>241 задание</li><li>поиск и шпаргалки</li></ul>
         <span class="subject__link">Открыть курс <span aria-hidden="true">→</span></span>
       </a>
     </div>
