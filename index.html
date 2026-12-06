@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теперь понятно — 8 класс понятным языком</title>
+<meta name="description" content="История и химия для 8 класса понятным языком: короткие объяснения, примеры, тренажёры и шпаргалки. Выбери предмет и разберись в теме.">
+<style>
+  :root {
+    --paper: #f7f4ec;
+    --surface: #fffdf8;
+    --ink: #142019;
+    --ink-2: #3f4c44;
+    --muted: #6d7a71;
+    --line: #ded8ca;
+    --line-2: #c9c1b0;
+    --chem: #2f4bff;
+    --chem-ink: #233bd1;
+    --acid: #d8ff57;
+    --hist: #c65c35;
+    --hist-ink: #9f3f20;
+    --amber: #f0b35b;
+    --display: "Segoe UI", "Arial", sans-serif;
+    --body: "Segoe UI", "Arial", sans-serif;
+    --mono: "Consolas", "Courier New", monospace;
+    --radius: 24px;
+    --shadow: 0 24px 70px -36px rgba(20, 32, 25, .55);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 8% -8%, rgba(47, 75, 255, .11), transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, rgba(216, 255, 87, .34), transparent 55%),
+      radial-gradient(700px 460px at 50% 100%, rgba(198, 92, 53, .08), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--chem); outline-offset: 4px; }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -80px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip:focus { top: 16px; }
+
+  .container {
+    width: min(1180px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  /* ---------- header ---------- */
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid rgba(222, 216, 202, .8);
+    background: rgba(247, 244, 236, .88);
+    backdrop-filter: blur(14px);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 76px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    flex: 0 0 auto;
+  }
+
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--ink);
+    color: var(--acid);
+    font-family: var(--display);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -.06em;
+  }
+
+  .brand__text { display: grid; gap: 1px; }
+  .brand__text b {
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: -.03em;
+  }
+  .brand__text small {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .02em;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav a {
+    padding: 9px 13px;
+    border-radius: 9px;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+
+  .nav a:hover { background: rgba(20, 32, 25, .06); color: var(--ink); }
+  .nav a.is-active { background: var(--ink); color: var(--acid); }
+
+  .nav-item--has-sub { position: relative; }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink-2);
+    font: 600 14px/1.2 var(--body);
+    cursor: pointer;
+  }
+
+  .nav-toggle:hover, .nav-toggle[aria-expanded="true"] { background: rgba(20, 32, 25, .06); color: var(--ink); }
+  .nav-toggle.is-active { background: var(--ink); color: var(--acid); }
+  .nav-chevron { font-size: 13px; transition: transform .2s; }
+  .nav-item--has-sub.is-open .nav-chevron, .nav-item--has-sub:hover .nav-chevron { transform: rotate(180deg); }
+
+  .nav-sub {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 7px);
+    right: 0;
+    width: 252px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 22px 55px -30px rgba(20, 32, 25, .65);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    transition: opacity .18s, transform .18s, visibility .18s;
+  }
+
+  .nav-item--has-sub.is-open .nav-sub,
+  .nav-item--has-sub:hover .nav-sub { opacity: 1; visibility: visible; transform: translateY(0); }
+
+  .nav-sub a {
+    display: grid;
+    gap: 2px;
+    padding: 10px 11px;
+    border-radius: 9px;
+    text-decoration: none;
+  }
+
+  .nav-sub a b { color: var(--ink); font-size: 14px; line-height: 1.2; }
+  .nav-sub a small { color: var(--muted); font-size: 11px; line-height: 1.35; }
+  .nav-sub a:hover, .nav-sub a:focus-visible { background: var(--paper); }
+  .nav-sub a.is-current { background: #ebeeff; }
+  .nav-sub a.is-current b { color: var(--chem-ink); }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    padding: clamp(44px, 7vw, 92px) 0 clamp(38px, 5vw, 64px);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hist);
+  }
+
+  h1 {
+    max-width: 14ch;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(44px, 6.4vw, 82px);
+    font-weight: 900;
+    letter-spacing: -.065em;
+    line-height: .92;
+    text-wrap: balance;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--chem);
+    background: linear-gradient(transparent 64%, var(--acid) 64%);
+    padding-inline: 2px;
+  }
+
+  .hero__lead {
+    max-width: 58ch;
+    margin: 24px 0 0;
+    color: var(--ink-2);
+    font-size: clamp(16px, 1.7vw, 18.5px);
+    line-height: 1.6;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 19px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+  .btn--primary { background: var(--chem); color: #fff; box-shadow: 0 12px 28px -16px rgba(47, 75, 255, .85); }
+  .btn--primary:hover { background: var(--chem-ink); }
+  .btn--ghost { border-color: var(--line-2); background: rgba(255, 253, 248, .78); color: var(--ink); }
+  .btn--ghost:hover { border-color: var(--ink); background: #fff; }
+  .btn--accent { background: var(--acid); color: var(--ink); }
+  .btn--accent:hover { background: #c9f33e; }
+
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__stats li {
+    display: grid;
+    gap: 1px;
+    padding-left: 12px;
+    border-left: 2px solid var(--line-2);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .hero__stats b {
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+
+  .hero__visual {
+    position: relative;
+    min-height: 430px;
+    isolation: isolate;
+  }
+
+  .hero__visual::before {
+    content: "";
+    position: absolute;
+    inset: 9% 3% 8% 7%;
+    z-index: -1;
+    border-radius: 42% 58% 48% 52%;
+    background: linear-gradient(135deg, var(--acid), rgba(47, 75, 255, .18));
+    filter: blur(2px);
+    opacity: .75;
+  }
+
+  .visual-card {
+    position: absolute;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: rgba(255, 253, 248, .94);
+    box-shadow: var(--shadow);
+  }
+
+  .visual-card--chem {
+    top: 10px;
+    left: 0;
+    width: min(330px, 88%);
+    transform: rotate(-2.2deg);
+  }
+
+  .visual-card--hist {
+    right: 0;
+    bottom: 8px;
+    width: min(310px, 86%);
+    transform: rotate(2.4deg);
+  }
+
+  .visual-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+
+  .visual-card__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--chem);
+  }
+  .visual-card--hist .visual-card__dot { background: var(--hist); }
+
+  .visual-card__big {
+    margin: 14px 0 8px;
+    font-family: var(--display);
+    font-size: 55px;
+    font-weight: 900;
+    letter-spacing: -.07em;
+    line-height: .9;
+    color: var(--chem);
+  }
+
+  .visual-card--hist .visual-card__big { color: var(--hist); }
+
+  .visual-card p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .visual-chip {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--acid);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .visual-card--hist .visual-chip { background: #f8e4d9; color: var(--hist-ink); }
+
+  .visual-note {
+    position: absolute;
+    top: 47%;
+    right: 2%;
+    padding: 9px 12px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--acid);
+    font-family: var(--mono);
+    font-size: 11px;
+    transform: rotate(-3deg);
+    box-shadow: 0 12px 24px -16px rgba(20, 32, 25, .8);
+  }
+
+  /* ---------- subjects ---------- */
+
+  .subjects { padding: 26px 0 8px; }
+
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    max-width: 19ch;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(30px, 4vw, 47px);
+    font-weight: 900;
+    letter-spacing: -.055em;
+    line-height: .98;
+    text-wrap: balance;
+  }
+
+  .section-head p {
+    max-width: 44ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .subject {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255, 253, 248, .9);
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform .22s, box-shadow .22s, border-color .22s;
+  }
+
+  .subject::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    bottom: -100px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    opacity: .32;
+    pointer-events: none;
+  }
+
+  .subject--history::after { background: var(--amber); }
+  .subject--chemistry::after { background: var(--acid); }
+
+  .subject:hover {
+    transform: translateY(-4px);
+    border-color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .subject__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .subject__num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .subject__tag {
+    padding: 5px 9px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  .subject--history .subject__tag { background: #fbebe3; border-color: #efc5b2; color: var(--hist-ink); }
+  .subject--chemistry .subject__tag { background: #ebeeff; border-color: #c8cfff; color: var(--chem-ink); }
+
+  .subject h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(34px, 4vw, 50px);
+    font-weight: 900;
+    letter-spacing: -.06em;
+    line-height: .92;
+  }
+
+  .subject__lead {
+    max-width: 34ch;
+    margin: 12px 0 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .subject__points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 18px 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .subject__points li {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .subject__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .subject__link span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--acid);
+    font-size: 15px;
+    transition: transform .2s;
+  }
+
+  .subject:hover .subject__link span { transform: translateX(4px); }
+
+  .tool-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 15px 18px;
+    border: 1px solid #294236;
+    border-radius: 17px;
+    background: linear-gradient(135deg, var(--ink), #244235);
+    color: var(--paper);
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .tool-strip:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .tool-strip__tag { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; background: var(--acid); color: var(--ink); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; }
+  .tool-strip__text { display: grid; gap: 2px; min-width: 0; }
+  .tool-strip__text b { font-family: var(--display); font-size: 21px; letter-spacing: -.03em; line-height: 1; }
+  .tool-strip__text span { color: rgba(247, 244, 236, .68); font-size: 12.5px; line-height: 1.4; }
+  .tool-strip__arrow { margin-left: auto; font-size: 24px; color: var(--acid); }
+
+  /* ---------- how ---------- */
+
+  .how { padding: 54px 0 22px; }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .how-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(255, 253, 248, .78);
+  }
+
+  .how-card__num {
+    color: var(--chem);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .how-card h3 {
+    margin: 12px 0 6px;
+    font-family: var(--display);
+    font-size: 23px;
+    letter-spacing: -.04em;
+    line-height: 1;
+  }
+
+  .how-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* ---------- cta ---------- */
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+    margin-top: 26px;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .cta h2 {
+    max-width: 22ch;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(25px, 3.4vw, 38px);
+    letter-spacing: -.05em;
+    line-height: 1;
+  }
+
+  .cta p {
+    margin: 8px 0 0;
+    color: rgba(247, 244, 236, .68);
+    font-size: 13.5px;
+  }
+
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 0 0 auto; }
+  .cta .btn--ghost { background: transparent; border-color: rgba(247, 244, 236, .26); color: var(--paper); }
+  .cta .btn--ghost:hover { background: rgba(247, 244, 236, .1); border-color: var(--paper); }
+
+  /* ---------- footer ---------- */
+
+  .site-footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    background: rgba(247, 244, 236, .7);
+  }
+
+  .footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 70px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer__brand {
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-decoration: none;
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero__visual { min-height: 360px; max-width: 520px; margin-inline: auto; width: 100%; }
+    .section-head { display: block; }
+    .section-head p { margin-top: 10px; }
+    .how-grid { grid-template-columns: 1fr; }
+    .cta { align-items: flex-start; flex-direction: column; }
+  }
+
+  @media (max-width: 640px) {
+    .container { width: min(100% - 26px, 1180px); }
+    .header__inner { min-height: 0; gap: 8px; flex-wrap: wrap; padding-block: 10px 8px; }
+    .brand__mark { width: 36px; height: 36px; font-size: 20px; border-radius: 11px; }
+    .brand__text b { font-size: 16px; }
+    .brand__text small { font-size: 10.5px; }
+    .nav { width: 100%; justify-content: space-between; gap: 2px; padding-top: 7px; border-top: 1px solid var(--line); }
+    .nav a { padding: 8px 9px; font-size: 12.5px; }
+    .nav-toggle { padding: 8px 9px; font-size: 12.5px; }
+    .nav-sub { right: 0; width: 248px; }
+    .hero { padding-top: 34px; }
+    h1 { font-size: clamp(39px, 12vw, 58px); }
+    .hero__lead { font-size: 16px; }
+    .hero__stats { gap: 10px 16px; }
+    .hero__stats b { font-size: 21px; }
+    .hero__visual { min-height: 330px; }
+    .visual-card--chem { width: 86%; }
+    .visual-card--hist { width: 84%; }
+    .visual-card__big { font-size: 44px; }
+    .visual-note { right: 0; top: 45%; font-size: 10.5px; }
+    .subject-grid { grid-template-columns: 1fr; }
+    .subject { min-height: 300px; padding: 20px; }
+    .subject h3 { font-size: 40px; }
+    .tool-strip { align-items: flex-start; flex-wrap: wrap; padding: 13px 14px; }
+    .tool-strip__arrow { display: none; }
+    .tool-strip__text b { font-size: 19px; }
+    .cta { padding: 20px; }
+    .footer__inner { min-height: 62px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  @media (hover: none) {
+    .nav-item--has-sub:hover .nav-sub { opacity: 0; visibility: hidden; transform: translateY(-5px); }
+    .nav-item--has-sub.is-open .nav-sub { opacity: 1; visibility: visible; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="site-header">
+  <div class="container header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">8</span>
+      <span class="brand__text">
+        <b>теперь понятно</b>
+        <small>8 класс · без зубрёжки</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Главная навигация">
+      <a class="is-active" href="./" aria-current="page">Главная</a>
+      <a href="history/">История</a>
+      <div class="nav-item nav-item--has-sub" data-dropdown>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="chem-submenu">Химия <span class="nav-chevron" aria-hidden="true">⌄</span></button>
+        <div class="nav-sub" id="chem-submenu" role="menu">
+          <a role="menuitem" href="chemistry/"><b>Курс химии</b><small>30 параграфов · 181 задание</small></a>
+          <a role="menuitem" href="mendeleev/"><b>Изучаем таблицу</b><small>118 элементов · тренировка</small></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="container hero">
+    <div>
+      <p class="eyebrow">8 класс · история и химия</p>
+      <h1>Сложные темы — <em>понятным языком.</em></h1>
+      <p class="hero__lead">Сайт для восьмиклассников, где история и химия объясняются по шагам: без воды, сложных формулировок и зубрёжки. Понять тему, потренироваться и вернуться к короткой шпаргалке — в одном месте.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="chemistry/">Открыть химию <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="history/">Перейти в историю</a>
+      </div>
+      <ul class="hero__stats" aria-label="Коротко о курсах">
+        <li><b>2</b> предмета</li>
+        <li><b>30</b> параграфов химии</li>
+        <li><b>181</b> задание</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="visual-card visual-card--chem">
+        <div class="visual-card__top"><span>Химия · 8 класс</span><span class="visual-card__dot"></span></div>
+        <div class="visual-card__big">H<sub>2</sub>O</div>
+        <p>От атомов и валентности до растворов и солей — с примерами и схемами.</p>
+        <span class="visual-chip">валентность II</span>
+      </div>
+      <div class="visual-card visual-card--hist">
+        <div class="visual-card__top"><span>История · 8 класс</span><span class="visual-card__dot"></span></div>
+        <div class="visual-card__big">1861</div>
+        <p>События, причины и следствия — в связках, а не в списке дат.</p>
+        <span class="visual-chip">причина → следствие</span>
+      </div>
+      <div class="visual-note">объясняем по шагам</div>
+    </div>
+  </section>
+
+  <section class="container subjects" id="subjects">
+    <div class="section-head">
+      <h2>Выбери предмет и начни с любой темы</h2>
+      <p>Оба курса устроены одинаково: объяснение, пример, тренировка и шпаргалка. Можно возвращаться к любому параграфу.</p>
+    </div>
+    <div class="subject-grid">
+      <a class="subject subject--history" href="history/">
+        <div class="subject__top"><span class="subject__num">01</span><span class="subject__tag">История</span></div>
+        <h3>История</h3>
+        <p class="subject__lead">Даты, события и причины — в понятной логике. Конспекты, даты и тренировочные задания по курсу 8 класса.</p>
+        <ul class="subject__points"><li>объяснения</li><li>даты</li><li>тренажёры</li></ul>
+        <span class="subject__link">Перейти в историю <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="subject subject--chemistry" href="chemistry/">
+        <div class="subject__top"><span class="subject__num">02</span><span class="subject__tag">Химия</span></div>
+        <h3>Химия</h3>
+        <p class="subject__lead">От атомов до солей: 30 параграфов, 181 задание, разобранные примеры, поиск и навигатор по темам.</p>
+        <ul class="subject__points"><li>30 §</li><li>181 задание</li><li>поиск и шпаргалки</li></ul>
+        <span class="subject__link">Открыть курс <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <a class="tool-strip" href="mendeleev/">
+      <span class="tool-strip__tag">Инструмент</span>
+      <span class="tool-strip__text"><b>Клеточки Менделеева</b><span>Все 118 элементов: нажми на клетку, ищи по названию, тренируйся находить элементы.</span></span>
+      <span class="tool-strip__arrow" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="container how">
+    <div class="section-head">
+      <h2>Как здесь учиться</h2>
+      <p>Три шага, которые работают лучше перечитывания учебника.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-card"><span class="how-card__num">01</span><h3>Понять</h3><p>Короткое объяснение простыми словами, пример и главное правило — без лишних терминов.</p></article>
+      <article class="how-card"><span class="how-card__num">02</span><h3>Потренироваться</h3><p>Задания с разбором: выбор, расчёты, схемы, последовательности и работа над ошибками.</p></article>
+      <article class="how-card"><span class="how-card__num">03</span><h3>Повторить</h3><p>Шпаргалка и навигатор помогают вернуться к нужной теме за пару минут перед уроком.</p></article>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta">
+      <div><h2>Не обязательно учить всё сразу.</h2><p>Выбери предмет и тему, которая нужна сейчас.</p></div>
+      <div class="cta__actions">
+        <a class="btn btn--accent" href="chemistry/">Химия</a>
+        <a class="btn btn--ghost" href="history/">История</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <span>© 2026 «Теперь понятно»</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var dropdowns = document.querySelectorAll('[data-dropdown]');
+
+  function closeAll() {
+    dropdowns.forEach(function (item) {
+      item.classList.remove('is-open');
+      var button = item.querySelector('.nav-toggle');
+      if (button) button.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  dropdowns.forEach(function (item) {
+    var button = item.querySelector('.nav-toggle');
+    if (!button) return;
+    button.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      var willOpen = !item.classList.contains('is-open');
+      closeAll();
+      if (willOpen) {
+        item.classList.add('is-open');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('[data-dropdown]')) closeAll();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeAll();
+  });
+})();
+</script>
+</body>
+</html>
