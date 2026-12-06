@@ -6653,6 +6653,130 @@ body.course-drawer-open { overflow: hidden; }
   .nb__photo img { max-height: 120px; width: auto; }
 }
 
+/* ---------- алгоритмы решения ---------- */
+
+.algos { margin: 26px 0 30px; }
+.algos__head { max-width: 760px; }
+.algos__title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  margin: 10px 0 8px;
+}
+.algos__lead { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.algos__list { display: grid; gap: 14px; margin-top: 20px; }
+
+.algo-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: clamp(16px, 2.2vw, 24px);
+  box-shadow: var(--shadow-md);
+  break-inside: avoid;
+}
+
+.algo-card__badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--cobalt-ink);
+  background: var(--cobalt-tint);
+  border-radius: 999px;
+  padding: 5px 9px;
+}
+
+.algo-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -.01em;
+  margin: 8px 0 6px;
+}
+
+.algo-card__when { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+.algo-steps { list-style: none; display: grid; gap: 8px; margin: 14px 0; padding: 0; }
+
+.algo-step {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.algo-step b { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; color: var(--ink); }
+
+.algo-step__n {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--cobalt-ink);
+  background: var(--cobalt-tint);
+  border-radius: 999px;
+  padding: 2px 6px;
+}
+
+.algo-step__why { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+
+.algo-example {
+  border: 1px dashed var(--line-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, .55);
+}
+
+.algo-example__given { font-size: 13px; font-weight: 600; }
+.algo-example__list { margin: 8px 0; padding-left: 18px; display: grid; gap: 3px; font-family: var(--font-mono); font-size: 12px; }
+.algo-example__answer { font-size: 13px; font-weight: 700; }
+
+.algo-notes { display: grid; gap: 6px; margin-top: 12px; }
+.algo-note { font-size: 12px; line-height: 1.45; padding: 9px 11px; border-radius: 10px; }
+.algo-note--bad { background: var(--coral-tint); border: 1px solid rgba(255, 106, 77, .3); }
+.algo-note--ok { background: var(--green-tint); border: 1px solid rgba(24, 160, 106, .3); }
+
+.algo-pick { display: grid; gap: 6px; margin: 16px 0 4px; max-width: 620px; }
+.algo-pick__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.algo-pick__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+}
+.algo-pick__row b { font-family: var(--font-mono); font-size: 11px; color: var(--cobalt-ink); white-space: nowrap; }
+
+.practice__algos { margin: 0 0 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.practice__algos > summary { cursor: pointer; padding: 13px 15px; font-size: 13.5px; font-weight: 600; }
+.practice__algos > summary::marker { color: var(--muted); }
+.practice__algos-body { padding: 2px 15px 15px; }
+.practice__algos-body .algo-card { margin-bottom: 12px; box-shadow: none; }
+
+@media (max-width: 760px) {
+  .algo-pick__row { flex-direction: column; gap: 4px; }
+}
+
+@media print {
+  .algo-card { box-shadow: none; }
+  .practice__algos { display: none; }
+}
+
 </style>
 </head>
 <body data-view="course">
@@ -11530,6 +11654,189 @@ window.COURSE_IMAGES = {
 
 </script>
   <script>
+/* Химия-8 · практикум §19 — алгоритмы решения по уровням сложности.
+   Один источник для страницы-практикума и для параграфа §19 в курсе. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Chem19Algorithms = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const LIST = [
+
+    {
+      id: 'a0', badge: 'с нуля', title: 'С чего начать: читаем задачу',
+      when: 'Подходит к любой задаче. Если не понимаешь, с чего начать, — начни отсюда.',
+      steps: [
+        { do: 'Выпиши, что дано: буква, число, единица.', why: 'Буква подсказывает формулу: m — граммы, n — моли, M — г/моль. Если единица не сходится с буквой, ошибка уже в «Дано».' },
+        { do: 'Отметь, что нужно найти.', why: 'От вопроса зависит последний шаг: ищем массу — закончим умножением на M, ищем моли — делением.' },
+        { do: 'Посмотри, есть ли уравнение реакции.', why: 'Без уравнения видно только массы. Уравнение даёт коэффициенты — связь между веществами.' },
+        { do: 'Реши, сколько веществ в задаче: одно или два.', why: 'Одно вещество — хватит m = n·M. Два вещества — понадобятся коэффициенты.' },
+        { do: 'Оформи решение: Дано, Найти, Решение, Ответ.', why: 'Порядок экономит время и не даёт потерять единицы.' }
+      ],
+      example: {
+        given: 'Дано: m(Al) = 5,4 г, O₂ в избытке. Найти: m(Al₂O₃).',
+        solution: ['Дано — масса металла, найти нужно массу оксида.', 'Значит, веществ два и нужны коэффициенты. Это алгоритм 3.'],
+        answer: '10,2 г'
+      },
+      mistake: 'Начинать с вычислений, не выписав «Дано». Тогда единицы теряются, а формула выбирается наугад.',
+      check: 'У каждой величины в «Дано» есть буква и единица? Если нет — вернись к условию.'
+    },
+
+    {
+      id: 'a1', badge: 'уровень 1', title: 'Моль ↔ масса, без уравнения',
+      when: 'В задаче одно вещество и нет реакции: просят массу по количеству или количество по массе.',
+      steps: [
+        { do: 'Посчитай молярную массу M.', why: 'M — масса одного моля. Складываем атомные массы всех атомов: индекс умножаем на массу элемента.' },
+        { do: 'Выбери формулу по вопросу: m = n·M или n = m : M.', why: 'Ищем массу — умножаем на M. Ищем количество — делим на M.' },
+        { do: 'Подставь числа и посчитай.', why: 'Единицы сокращаются сами: г/моль · моль = г.' },
+        { do: 'Запиши ответ с единицей.', why: 'Ответ без единицы не считается решённым.' }
+      ],
+      example: {
+        given: 'Дано: n(H₂SO₄) = 2,5 моль. Найти: m(H₂SO₄).',
+        solution: ['M(H₂SO₄) = 2·1 + 32 + 4·16 = 98 г/моль', 'm = n · M = 2,5 · 98 = 245 г'],
+        answer: '245 г'
+      },
+      mistake: 'Умножают количество на число атомов в формуле. Семь — это атомы, а не граммы.',
+      check: 'Раздели ответ на M — должно получиться исходное количество вещества.'
+    },
+
+    {
+      id: 'a2', badge: 'уровень 2', title: 'Уравнение: коэффициенты одинаковые (1 : 1)',
+      when: 'Есть уравнение, и у нужных веществ одинаковые коэффициенты: Si + O₂ = SiO₂, 2Ca + O₂ = 2CaO.',
+      steps: [
+        { do: 'Запиши и уравняй уравнение, проверь атомы.', why: 'Если коэффициенты неверные, все дальнейшие числа будут неверными.' },
+        { do: 'Найди количество данного вещества: n = m : M.', why: 'Коэффициенты работают только с молями, а не с граммами.' },
+        { do: 'Перенеси количество на искомое вещество.', why: 'При коэффициентах 1 : 1 молей столько же.' },
+        { do: 'Найди массу: m = n · M искомого.', why: 'Это последний шаг любой такой задачи.' }
+      ],
+      example: {
+        given: 'Дано: m(Si) = 28 г. Уравнение: Si + O₂ = SiO₂. Найти: m(O₂).',
+        solution: ['n(Si) = 28 : 28 = 1 моль', 'n(O₂) = n(Si) = 1 моль', 'm(O₂) = 1 · 32 = 32 г'],
+        answer: '32 г'
+      },
+      mistake: 'Берут M(O) = 16 вместо M(O₂) = 32. Кислород — двухатомная молекула.',
+      check: 'Сложи массы реагентов — должна получиться масса продукта: 28 + 32 = 60 г SiO₂.'
+    },
+
+    {
+      id: 'a3', badge: 'уровень 3', title: 'Уравнение: коэффициенты разные',
+      when: 'Коэффициенты перед формулами разные: 4Al + 3O₂ = 2Al₂O₃, 4P + 5O₂ = 2P₂O₅.',
+      steps: [
+        { do: 'Уравняй уравнение.', why: 'Считаем атомы каждого элемента слева и справа.' },
+        { do: 'Найди количество данного вещества.', why: 'n = m : M, как всегда.' },
+        { do: 'Составь дробь: коэффициент искомого делить на коэффициент данного.', why: 'Дробь показывает, сколько молей искомого получается из одного моля данного.' },
+        { do: 'Умножь количество данного на эту дробь.', why: 'Так переходят от одного вещества к другому.' },
+        { do: 'Найди массу искомого: m = n · M.', why: 'И не забудь единицу.' }
+      ],
+      example: {
+        given: 'Дано: m(Al) = 10,8 г, 4Al + 3O₂ = 2Al₂O₃. Найти: m(Al₂O₃).',
+        solution: ['n(Al) = 10,8 : 27 = 0,4 моль', 'дробь: 2/4 = 0,5', 'n(Al₂O₃) = 0,4 · 0,5 = 0,2 моль', 'm = 0,2 · 102 = 20,4 г'],
+        answer: '20,4 г'
+      },
+      mistake: 'Переворачивают дробь: умножают на 4/2 вместо 2/4 и получают вдвое больше нужного.',
+      check: 'Если по уравнению искомого меньше (2 моль против 4), то и молей должно быть меньше.'
+    },
+
+    {
+      id: 'a4', badge: 'уровень 4', title: 'Обратный ход: от продукта к реагенту',
+      when: 'Дана масса продукта, а найти нужно массу того, что вступило в реакцию.',
+      steps: [
+        { do: 'Запиши уравнение.', why: 'Без коэффициентов не понять, сколько реагента нужно.' },
+        { do: 'Найди количество продукта: n = m : M.', why: 'Начинаем с того, что известно.' },
+        { do: 'Перейди к реагенту обратной дробью: коэффициент реагента делить на коэффициент продукта.', why: 'Идём назад, поэтому дробь переворачивается.' },
+        { do: 'Найди массу реагента.', why: 'm = n · M.' }
+      ],
+      example: {
+        given: 'Дано: m(CuO) = 16 г, 2Cu + O₂ = 2CuO. Найти: m(Cu).',
+        solution: ['n(CuO) = 16 : 80 = 0,2 моль', 'n(Cu) = 0,2 · 2/2 = 0,2 моль', 'm(Cu) = 0,2 · 64 = 12,8 г'],
+        answer: '12,8 г'
+      },
+      mistake: 'Делят массу продукта на молярную массу реагента — это разные вещества.',
+      check: 'Масса реагента меньше массы продукта: часть массы — кислород. Если вышло наоборот, ищи ошибку.'
+    },
+
+    {
+      id: 'a5', badge: 'уровень 5', title: 'Примеси, избыток, выход продукта',
+      when: 'В условии есть «технический», «содержит … % примесей», «взяли … г кислорода» или «выход … %».',
+      steps: [
+        { do: 'Найди массу чистого вещества: m(чист.) = m(техн.) · (1 − w).', why: 'Примеси в реакции не участвуют, они остаются в стороне.' },
+        { do: 'Переведи чистое вещество в моли.', why: 'Дальше работаем только с молями.' },
+        { do: 'Проверь, кого не хватит: посчитай, сколько нужно второго реагента, и сравни с данным.', why: 'Считаем всегда по тому веществу, которое кончится первым.' },
+        { do: 'Найди моли и массу продукта по недостатку.', why: 'Излишек останется, он в ответ не входит.' },
+        { do: 'Если дан выход — умножь теоретическую массу на долю выхода.', why: 'Выход 80 % — это 0,8 от теории.' }
+      ],
+      example: {
+        given: 'Дано: 12 г технического магния, 10 % примесей. Найти: m(MgO).',
+        solution: ['m(Mg) = 12 · 0,9 = 10,8 г', 'n(Mg) = 10,8 : 24 = 0,45 моль', 'n(MgO) = 0,45 моль', 'm(MgO) = 0,45 · 40 = 18 г'],
+        answer: '18 г'
+      },
+      mistake: 'Считают по всей массе вместе с примесями — ответ завышен.',
+      check: 'Масса чистого вещества меньше технической. Если получилось больше, доля примесей применена не в ту сторону.'
+    }
+  ];
+
+  /* Короткая таблица выбора: что видно в задаче → какой алгоритм. */
+  const PICK = [
+    { sign: 'Одно вещество, уравнения нет', algo: 'алгоритм 1' },
+    { sign: 'Есть уравнение, коэффициенты одинаковые', algo: 'алгоритм 2' },
+    { sign: 'Есть уравнение, коэффициенты разные', algo: 'алгоритм 3' },
+    { sign: 'Дана масса продукта', algo: 'алгоритм 4' },
+    { sign: 'Примеси, избыток или выход', algo: 'алгоритм 5' }
+  ];
+
+  function esc(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function cardHTML(algo, opts) {
+    const compact = !!(opts && opts.compact);
+    const steps = algo.steps.map(function (step, index) {
+      return '<li class="algo-step">' +
+        '<b><span class="algo-step__n">' + (index + 1) + '</span>' + esc(step.do) + '</b>' +
+        '<span class="algo-step__why">' + esc(step.why) + '</span>' +
+        '</li>';
+    }).join('');
+    const example = compact ? '' :
+      '<div class="algo-example">' +
+        '<p class="algo-example__given">' + esc(algo.example.given) + '</p>' +
+        '<ol class="algo-example__list">' + algo.example.solution.map(function (line) {
+          return '<li>' + esc(line) + '</li>';
+        }).join('') + '</ol>' +
+        '<p class="algo-example__answer">Ответ: ' + esc(algo.example.answer) + '</p>' +
+      '</div>';
+    return '<article class="algo-card" id="algo-' + algo.id + '">' +
+      '<header class="algo-card__head">' +
+        '<span class="algo-card__badge">' + esc(algo.badge) + '</span>' +
+        '<h3>' + esc(algo.title) + '</h3>' +
+        '<p class="algo-card__when">' + esc(algo.when) + '</p>' +
+      '</header>' +
+      '<ol class="algo-steps">' + steps + '</ol>' +
+      example +
+      '<div class="algo-notes">' +
+        '<p class="algo-note algo-note--bad"><b>Если сбился.</b> ' + esc(algo.mistake) + '</p>' +
+        '<p class="algo-note algo-note--ok"><b>Проверка.</b> ' + esc(algo.check) + '</p>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render(opts) {
+    return LIST.map(function (algo) { return cardHTML(algo, opts); }).join('');
+  }
+
+  function pickHTML() {
+    return '<div class="algo-pick"><span class="algo-pick__label">Что видно в задаче</span>' +
+      PICK.map(function (row) {
+        return '<div class="algo-pick__row"><span>' + esc(row.sign) + '</span><b>' + esc(row.algo) + '</b></div>';
+      }).join('') + '</div>';
+  }
+
+  return { list: LIST, render: render, pickHTML: pickHTML };
+});
+
+</script>
+  <script>
 /* §19 курса: практикум — разбор пяти задач из тетради и 30 задач с пошаговым
    разбором. Задачи берутся из trainer/collection.js, чтобы страница-практикум
    и учебник показывали одно и то же. */
@@ -11660,7 +11967,9 @@ window.COURSE_IMAGES = {
 
   data.practicum19 = {
     lead: 'Пять задач из тетради — с фото записи, разбором каждого шага и правилом. Ниже — 20 задач по теме и 10 посложнее: в каждой ответ проверяется, а разбор открывается по шагам.',
-    notebook: CARDS.map(cardHTML).join('')
+    notebook: CARDS.map(cardHTML).join(''),
+    algorithms: global.Chem19Algorithms ? global.Chem19Algorithms.render() : '',
+    pick: global.Chem19Algorithms ? global.Chem19Algorithms.pickHTML() : ''
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -14682,6 +14991,13 @@ window.COURSE_DEEP = {"p3":{"deep":[{"tag":"Подробно","title":"Что з
             '<span class="practice__count">решено ' + done + ' из ' + topic.practicumTasks.length + '</span>' +
           '</div>' +
         '</header>' +
+        (DATA.practicum19.algorithms
+          ? '<details class="practice__algos"><summary>Алгоритмы решения: 6 уровней — от «с чего начать» до сложных задач</summary>' +
+              '<div class="practice__algos-body">' +
+                (DATA.practicum19.pick || '') +
+                DATA.practicum19.algorithms +
+              '</div></details>'
+          : '') +
         '<div class="practice__list">' + DATA.practicum19.notebook + '</div>' +
       '</section>'
     );
