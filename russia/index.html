@@ -330,10 +330,11 @@ button { font: inherit; color: inherit; }
   overflow-y: auto; overscroll-behavior: contain;
   border-right: 1px solid var(--line-soft);
   padding: 26px 18px 60px 26px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.sidebar::-webkit-scrollbar { width: 8px; }
-.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+.sidebar::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.sidebar::-webkit-scrollbar-thumb { background: transparent; }
 
 .side-label {
   font-size: 11px; letter-spacing: .13em; text-transform: uppercase;
