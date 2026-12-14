@@ -758,8 +758,13 @@
     </a>
     <nav class="nav" aria-label="Главная навигация">
       <a class="is-active" href="./" aria-current="page">Главная</a>
-      <a href="history/">Всеобщая история</a>
-      <a href="russia/">История России</a>
+      <div class="nav-item nav-item--has-sub" data-dropdown>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="hist-submenu">История <span class="nav-chevron" aria-hidden="true">⌄</span></button>
+        <div class="nav-sub" id="hist-submenu" role="menu">
+          <a role="menuitem" href="history/"><b>Часть 1</b><small>Всеобщая история · XVIII — начало XIX в.</small></a>
+          <a role="menuitem" href="russia/"><b>Часть 2</b><small>История России · параграфы 1–8</small></a>
+        </div>
+      </div>
       <div class="nav-item nav-item--has-sub" data-dropdown>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="chem-submenu">Химия <span class="nav-chevron" aria-hidden="true">⌄</span></button>
         <div class="nav-sub" id="chem-submenu" role="menu">
