@@ -61,7 +61,7 @@ ul.plain li::marker{color:var(--k,var(--muted))}
 .readbar i{display:block;height:100%;width:0;background:var(--pc);transition:width .12s linear}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:0 64px}
 .app{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
-.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);padding-block:24px;display:grid;gap:22px;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);padding-block:24px;display:grid;gap:22px;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}.side::-webkit-scrollbar{width:0;height:0;display:none}
 #view{min-width:0;max-width:760px;width:100%;padding-block:24px 0}
 .shell-home{display:grid;gap:4px;text-decoration:none;color:var(--ink)}
 .sh-band{display:block;width:56px;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c3),var(--c5),var(--c4),var(--c2));margin-bottom:6px}
@@ -7940,4 +7940,12 @@ var EXT={};
 .site-home-pill:hover{background:#142019;color:#d8ff57;border-color:#142019}
 @media (max-width:640px){.site-home-pill{left:9px;bottom:9px;padding:8px 11px;font-size:12px}}
 </style>
+
+<style name="history-embed">
+html.embed .mtop, html.embed .site-home-pill, html.embed footer { display: none !important; }
+html.embed body { padding-top: 0 !important; }
+</style>
+<script>
+if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');
+</script>
 </body></html>
